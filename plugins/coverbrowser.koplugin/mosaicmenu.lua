@@ -411,15 +411,19 @@ function MosaicMenuItem:update()
         self.menu.cover_specs = false
     end
 
+    -- KompaktKoreader: every tile is the same 2:3 box, a folder, a cover or a book
+    -- without one, centred in its cell; covers fill it and are trimmed, never stretched.
+    local tile_w = math.min(dimen.w, math.floor(dimen.h * 2/3))
+    local tile_h = math.min(dimen.h, math.floor(tile_w * 3/2))
+
     self.is_directory = not (self.entry.is_file or self.entry.file)
     if self.is_directory then
-        -- Directory : rounded corners
-        local margin = Screen:scaleBySize(5) -- make directories less wide
+        -- KompaktKoreader: square cornered, the thick border still tells a folder apart.
         local padding = Screen:scaleBySize(5)
         border_size = Size.border.thick -- make directories' borders larger
         local dimen_in = Geom:new{
-            w = dimen.w - (margin + padding + border_size)*2,
-            h = dimen.h - (margin + padding + border_size)*2
+            w = tile_w - (padding + border_size)*2,
+            h = tile_h - (padding + border_size)*2
         }
         local text = self.text
         if text:match('/$') then -- remove /, more readable
@@ -463,17 +467,18 @@ function MosaicMenuItem:update()
                 break
             end
         end
-        widget = FrameContainer:new{
-            width = dimen.w,
-            height = dimen.h,
-            margin = margin,
-            padding = padding,
-            bordersize = border_size,
-            radius = Screen:scaleBySize(10),
-            OverlapGroup:new{
-                dimen = dimen_in,
-                CenterContainer:new{ dimen = dimen_in, directory},
-                BottomContainer:new{ dimen = dimen_in, nbitems},
+        widget = CenterContainer:new{
+            dimen = dimen,
+            FrameContainer:new{
+                width = tile_w,
+                height = tile_h,
+                padding = padding,
+                bordersize = border_size,
+                OverlapGroup:new{
+                    dimen = dimen_in,
+                    CenterContainer:new{ dimen = dimen_in, directory},
+                    BottomContainer:new{ dimen = dimen_in, nbitems},
+                },
             },
         }
     else -- file
@@ -520,19 +525,21 @@ function MosaicMenuItem:update()
             end
             if self.do_cover_image and bookinfo.has_cover and not bookinfo.ignore_cover then
                 cover_bb_used = true
-                -- Let ImageWidget do the scaling and give us a bb that fit
-                local _, _, scale_factor = BookInfoManager.getCachedCoverSize(bookinfo.cover_w, bookinfo.cover_h, max_img_w, max_img_h)
+                -- KompaktKoreader: scaled to fill the tile; ImageWidget crops the overflow, centred.
+                local img_w = tile_w - 2*border_size
+                local img_h = tile_h - 2*border_size
                 local image= ImageWidget:new{
                     image = bookinfo.cover_bb,
-                    scale_factor = scale_factor,
+                    width = img_w,
+                    height = img_h,
+                    scale_factor = math.max(img_w / bookinfo.cover_bb:getWidth(), img_h / bookinfo.cover_bb:getHeight()),
                 }
                 image:_render()
-                local image_size = image:getSize()
                 widget = CenterContainer:new{
                     dimen = dimen,
                     FrameContainer:new{
-                        width = image_size.w + 2*border_size,
-                        height = image_size.h + 2*border_size,
+                        width = tile_w,
+                        height = tile_h,
                         margin = 0,
                         padding = 0,
                         bordersize = border_size,
@@ -569,9 +576,8 @@ function MosaicMenuItem:update()
                 widget = CenterContainer:new{
                     dimen = dimen,
                     FakeCover:new{
-                        -- reduced width to make it look less squared, more like a book
-                        width = math.floor(dimen.w * 7/8),
-                        height = dimen.h,
+                        width = tile_w,
+                        height = tile_h,
                         bordersize = border_size,
                         filename = self.text,
                         title = not bookinfo.ignore_meta and bookinfo.title,
@@ -614,8 +620,8 @@ function MosaicMenuItem:update()
             widget = CenterContainer:new{
                 dimen = dimen,
                 FakeCover:new{
-                    width = dimen.w,
-                    height = dimen.h,
+                    width = tile_w,
+                    height = tile_h,
                     bordersize = border_size,
                     filename = self.text,
                     filename_add = "\n" .. hint,

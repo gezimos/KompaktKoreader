@@ -88,7 +88,8 @@ function CoverBrowser:init()
         if not BookInfoManager:getSetting("filemanager_display_mode")
             and not BookInfoManager:getSetting("history_display_mode") then
             logger.info("CoverBrowser: setting default display modes")
-            BookInfoManager:saveSetting("filemanager_display_mode", "list_image_meta")
+            -- KompaktKoreader: the books as a grid of covers, as the history and collections are.
+            BookInfoManager:saveSetting("filemanager_display_mode", "mosaic_image")
             BookInfoManager:saveSetting("history_display_mode", "mosaic_image")
             BookInfoManager:saveSetting("collection_display_mode", "mosaic_image")
         end

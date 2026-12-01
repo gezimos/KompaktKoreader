@@ -172,6 +172,15 @@ local PluginLoader = {
 }
 
 function PluginLoader:_discover()
+    -- KompaktKoreader: a test build (2026-11-25) turned the Cover Browser off for another plugin.
+    -- Where it did, the Cover Browser is turned back on, once.
+    if G_reader_settings:has("kompakt_projecttitle") then
+        local disabled = G_reader_settings:readSetting("plugins_disabled") or {}
+        disabled.coverbrowser = nil
+        G_reader_settings:saveSetting("plugins_disabled", disabled)
+        G_reader_settings:delSetting("kompakt_projecttitle")
+        G_reader_settings:flush()
+    end
     local plugins_disabled = G_reader_settings:readSetting("plugins_disabled", {})
     local discovered = {}
     local lookup_path_list = { DEFAULT_PLUGIN_PATH }

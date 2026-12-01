@@ -2,6 +2,15 @@
 
 #### KOReader is a document viewer primarily aimed at e-ink readers.
 
+## KompaktKoreader
+
+KOReader for the [Mudita Kompakt](https://github.com/gezimos/KompaktOS), the E Ink phone. On top of KOReader:
+
+- **The Kompakt look** (`frontend/kompaktlook.lua`): larger interface type and icons, taller rows, black lines instead of grey. It began as **wanderwildwood**'s user patch in [KOReader for the Kompakt](https://github.com/wanderwildwood/koreader-kompakt) (GPL-3.0-only).
+- **Covers by default**: the file browser opens as a grid of book covers (Cover Browser's "Mosaic with cover images") on a first start.
+- **Volume keys while locked**: with the phone locked in KOReader, the volume keys turn the page on the sleeping screen.
+
+
 [![AGPL Licence][badge-license]](COPYING)
 [![Latest release][badge-release]][link-gh-releases]
 [![Gitter][badge-gitter]][link-gitter]

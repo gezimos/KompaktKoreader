@@ -1,8 +1,11 @@
 --[[
 KompaktKoreader: KOReader on the Mudita Kompakt, made to read like the phone's
-own apps. Run once from reader.lua where the late user patches run; it began
-as the user patch 2-kompakt-look.lua, without its interface font. It writes
-none of KOReader's settings except its own one option, below.
+own apps. Run once from reader.lua where the late user patches run.
+
+It began as wanderwildwood's user patch 2-kompakt-look.lua, from KOReader for
+the Kompakt (https://github.com/wanderwildwood/koreader-kompakt, GPL-3.0-only),
+here without its interface font. It writes none of KOReader's settings except
+its own one option, below.
 
 What it does:
   - all interface type a size larger, for a 4.3" screen held at reading
