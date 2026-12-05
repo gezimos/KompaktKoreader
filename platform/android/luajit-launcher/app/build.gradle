@@ -20,7 +20,7 @@ android {
         minSdkVersion rootProject.ext.minSdk
         targetSdkVersion rootProject.ext.targetSdk
 
-        manifestPlaceholders.APP_NAME = "Kompakt " + projectName
+        manifestPlaceholders.APP_NAME = projectName
 
         buildConfigField "String", "APP_NAME", '"' + projectName + '"'
         buildConfigField "boolean", "IN_APP_UPDATES", "false"
