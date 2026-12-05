@@ -13,12 +13,14 @@ android {
     }
 
     defaultConfig {
-        applicationId "org.koreader.launcher"
+        // Kompakt: a name of its own, so it installs next to KOReader and neither updates the other.
+        // The data stays in the shared "koreader" folder (MainApp.NAME), so the library carries over.
+        applicationId "org.koreader.launcher.kompakt"
         versionName versName
         minSdkVersion rootProject.ext.minSdk
         targetSdkVersion rootProject.ext.targetSdk
 
-        manifestPlaceholders.APP_NAME = projectName
+        manifestPlaceholders.APP_NAME = "Kompakt " + projectName
 
         buildConfigField "String", "APP_NAME", '"' + projectName + '"'
         buildConfigField "boolean", "IN_APP_UPDATES", "false"

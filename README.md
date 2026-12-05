@@ -10,6 +10,8 @@ KOReader for the [Mudita Kompakt](https://github.com/gezimos/KompaktOS), the E I
 - **Covers by default**: the file browser opens as a grid of book covers (Cover Browser's "Mosaic with cover images") on a first start.
 - **Volume keys while locked**: with the phone locked in KOReader, the volume keys turn the page on the sleeping screen.
 
+It installs as its own app, **Kompakt KOReader** (`org.koreader.launcher.kompakt`), next to any KOReader you already have. Both read the same `koreader` folder, so your books and settings carry over. Download the APK from [Releases](https://github.com/gezimos/KompaktKoreader/releases).
+
 
 [![AGPL Licence][badge-license]](COPYING)
 [![Latest release][badge-release]][link-gh-releases]
