@@ -142,9 +142,18 @@ local function opensOnPanel(target)
 end
 local MAX_SLOTS      = 6
 
+-- Kompakt: no Brightness button on a device without a frontlight.
+local function slotAvailable(id)
+    return id ~= "frontlight" or Device:hasFrontlight()
+end
+
 local function getSlots()
     local raw = SUISettings:readSetting(SLOTS_KEY)
-    return type(raw) == "table" and raw or {}
+    local slots = {}
+    for _i, id in ipairs(type(raw) == "table" and raw or {}) do
+        if slotAvailable(id) then slots[#slots + 1] = id end
+    end
+    return slots
 end
 
 local function saveSlots(slots)
@@ -1503,7 +1512,9 @@ end
 local function actionPool()
     local QA, pool = _QA(), {}
     for _i, id in ipairs(QA.allIds()) do
-        pool[#pool + 1] = { id = id, label = QA.getEntry(id).label }
+        if slotAvailable(id) then
+            pool[#pool + 1] = { id = id, label = QA.getEntry(id).label }
+        end
     end
     for _i, id in ipairs(QA.getCustomQAList()) do
         pool[#pool + 1] = { id = id, label = QA.getEntry(id).label }

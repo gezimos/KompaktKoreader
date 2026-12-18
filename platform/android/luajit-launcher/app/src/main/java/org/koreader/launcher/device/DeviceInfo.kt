@@ -187,6 +187,7 @@ object DeviceInfo {
 
         val BOYUE = MANUFACTURER == "boeye" || MANUFACTURER == "boyue"
         val CREMA = BRAND == "crema"
+        val KOMPAKT = MANUFACTURER == "mudita" && MODEL == "kompakt"
 
         ID = when {
 
@@ -707,8 +708,10 @@ object DeviceInfo {
             -> true else -> false
         }
 
-        // Android devices without lights
-        QUIRK_NO_LIGHTS = when (ID) {
+        // Android devices without lights.
+        // Kompakt: the system slider is the only light control, as a
+        // window brightness override would lock it out.
+        QUIRK_NO_LIGHTS = KOMPAKT || when (ID) {
             Id.LINFINY_ENOTE,
             Id.ONYX_MAX,
             Id.ONYX_MAX2_PRO,

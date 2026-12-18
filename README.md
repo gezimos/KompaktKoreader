@@ -10,6 +10,7 @@ KOReader for the [Mudita Kompakt](https://github.com/gezimos/KompaktOS), the E I
 - **The Kompakt look** (`frontend/kompaktlook.lua`): larger interface type and icons, taller rows, black lines instead of grey. It began as **wanderwildwood**'s user patch in [KOReader for the Kompakt](https://github.com/wanderwildwood/koreader-kompakt) (GPL-3.0-only).
 - **Covers by default**: the file browser opens as a grid of book covers (Cover Browser's "Mosaic with cover images") on a first start.
 - **Volume keys while locked**: with the phone locked in KOReader, the volume keys turn the page on the sleeping screen.
+- **The phone's brightness only**: KOReader's frontlight menu and gestures and Simple UI's Brightness button are off, so the phone's brightness slider always works.
 
 It installs as its own app (`org.koreader.launcher.kompakt`), next to any KOReader you already have. Both read the same `koreader` folder, so your books and settings carry over. Download the APK from [Releases](https://github.com/gezimos/KompaktKoreader/releases).
 

@@ -18,3 +18,4 @@ This copy is version 3.1.0, modified for KompaktKoreader (November to December 2
 - modules/module_stats_provider.lua
 - screens/sui_bottombar.lua
 - screens/sui_menu.lua
+- screens/sui_quicksettings_bar.lua
